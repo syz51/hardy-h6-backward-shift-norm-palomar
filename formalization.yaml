@@ -62,7 +62,27 @@ sources:
       jointly with the Lean 4 formalization (manuscript PDF/LaTeX licensed CC-BY-4.0;
       accompanying code archive licensed MIT). The three compared declarations in
       Challenge.lean formalize the zero-custom-definition flagship statements of Theorems 1,
-      2, and 3 of this preprint in exact power form.
+      2, and 3 of this preprint in exact power form. Literature search and comparison for
+      Declarations 1–2 (1–6 December 2026): we reviewed Hollenbeck–Verbitsky (2000),
+      Ferguson (2017, arXiv:1702.03313), Brevig–Seip (2024, arXiv:2309.11360v2), and
+      Bampouras–Llinares (May 2026, arXiv:2605.10469v1), and ran live arXiv API queries
+      (`ti:"backward shift"`, `all:"backward shift" AND all:Hardy AND all:norm`, and
+      `au:Vukotic AND all:shift` on 6 December 2026). Closest prior H⁶(𝔻) upper bounds in
+      the reviewed literature are ‖B‖_{H⁶} ≤ 2 (‖B‖_{H⁶}⁶ ≤ 64, triangle inequality /
+      Hollenbeck–Verbitsky 2000), ‖B‖_{H⁶} ≤ 2^(2/3) ≈ 1.5874 (‖B‖_{H⁶}⁶ ≤ 16, Ferguson
+      2017 Riesz–Thorin interpolation between H² and H^∞), and ‖B‖_{H⁶} ≤ (4φ)^(1/6) ≈
+      1.3654 (‖B‖_{H⁶}⁶ ≤ 4φ ≈ 6.4721, Riesz–Thorin interpolation between Bampouras–Llinares
+      2026 H⁴ and Ferguson H^∞); Declarations 1–2 sharpen this to
+      4.087914116330 < ‖B‖_{H⁶}⁶ ≤ 4.088731 (1.264494546052 < ‖B‖_{H⁶} ≤ 1.264536656320,
+      relative width < 0.00334%) and separate all inner-minus-constant functions
+      (‖B(I − c)‖_{H⁶}⁶ < 407/100 · ‖I − c‖_{H⁶}⁶ for I ≢ c) strictly below this lower
+      bound, in contrast to Bampouras–Llinares's H⁴ inner-minus-constant extremizers. No
+      prior published H⁶(𝔻) norm bracket of comparable tightness or proof excluding
+      inner-minus-constant extremizers in H⁶(𝔻) appeared in these searches; however,
+      Bampouras–Llinares (2026, ref. [8]) cite an unposted forthcoming preprint by I.
+      Jiménez and D. Vukotić ("Norm estimates for the backward shift", "To appear in arXiv,
+      2026", not on arXiv as of 6 December 2026), so priority relative to unpublished or
+      forthcoming work is unknown.
     license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "The norm of the backward shift on H⁴ is φ^(1/4)"
@@ -82,9 +102,12 @@ sources:
       ‖B f‖_{H⁴}⁴ ≤ φ ‖f‖_{H⁴}⁴ paired with an explicit Möbius attainment witness
       w_{√(φ/2)}(z) − 1/√(2φ) from their extremizer family; it proves the sharp norm value
       and existence of an extremizer, and does not formalize their uniqueness classification
-      of all H⁴ extremizers. For Declarations 1–2 (the novel H⁶(𝔻) bracket and refutation of
-      inner-minus-constant extremizers), Bampouras–Llinares (2026) supplies the primary
-      background motivation.
+      of all H⁴ extremizers. For Declarations 1–2 (the H⁶(𝔻) norm bracket and exclusion of
+      inner-minus-constant extremizers compared against prior H⁶ bounds in sources[0].note),
+      Bampouras–Llinares (2026) supplies the primary motivation (establishing inner-minus-
+      constant extremizers at p = 4, yielding the Riesz–Thorin H⁶ upper bound
+      ‖B‖_{H⁶}⁶ ≤ 4φ ≈ 6.4721 when interpolated with ‖B‖_{H^∞} = 2, and citing an unposted
+      forthcoming preprint by Jiménez–Vukotić on backward-shift norm estimates).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "The norm of the backward shift on H¹ is 2/√3"
@@ -109,7 +132,9 @@ sources:
     relationship: "background"
     note: >-
       Background source on backward-shift operator-norm bounds across Hardy and Bergman
-      spaces, including ‖B‖_{H^∞(𝔻)} = 2.
+      spaces, establishing ‖B‖_{H^∞(𝔻)} = 2, ‖B‖_{H¹(𝔻)} ≤ 1.7047, and recording the
+      Riesz–Thorin interpolation bound ‖B‖_{H^p(𝔻)} ≤ 2^((p−2)/p) for 2 ≤ p ≤ ∞ (giving
+      ‖B‖_{H⁶(𝔻)} ≤ 2^(2/3) ≈ 1.5874, i.e., ‖B‖_{H⁶}⁶ ≤ 16).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Best Constants for the Riesz Projection"
@@ -171,26 +196,32 @@ automation:
       tool_setup: >-
         Automated mathematical research, rational SOS/Putinar certificate discovery,
         Lean 4 formalization, Python/FLINT numerical cross-checking, isolated adversarial AI
-        referee audits, and 5-kernel verification orchestrated by the human author using
-        Gemini 4 Neon via Antigravity.
+        referee audits, and automated CI kernel verification orchestrated by the human author
+        using Gemini 4 Neon via Antigravity.
       cost:
         wall_time: "multi-day research and formalization sprint (December 2026)"
         spend_usd: "subscription-based"
         hardware: "local Apple Silicon machine plus GitHub Actions ubuntu-latest"
       prompting_notes: >-
         The human author conceived the research program, designed and engineered the
-        automated research and multi-kernel verification workflow, chose the publication
-        scope, and directed the AI agents. The agents performed the mathematical derivations,
-        literature checks, Lean 4 proofs, and isolated referee audits.
+        automated research and verification workflow, chose the publication scope, and
+        directed the AI agents. The agents performed the mathematical derivations,
+        documented literature checks (Hollenbeck–Verbitsky 2000, Ferguson 2017, Brevig–Seip
+        2024, Bampouras–Llinares 2026, and live arXiv queries on 6 December 2026; see
+        sources[0].note), Lean 4 proofs, and isolated referee audits.
   spend_usd: "subscription-based"
   notes: >-
     The human author holds sole authorship and responsibility for the release and its
     formal-verification pipeline, and did not independently hand-verify every mathematical
     proof step on paper. Mathematical soundness rests on end-to-end machine checking of
-    every advertised theorem directly from standard Mathlib definitions across five
-    independent Lean 4 kernels in three programming languages (Lean C++ kernel /
-    leanchecker / leanchecker-paranoid, Rust nanoda_bin, Rust con-ron, Lean con-leche,
-    and Lean digama0/lean4lean).
+    every advertised theorem directly from standard Mathlib definitions. Specifically,
+    Palomar's pinned mechanical verification checks Challenge.lean against Solution.lean
+    via sandboxed lake comparator using three independent kernels (Lean C++ kernel, Rust
+    nanoda_bin, and Rust con-ron --verified) under standard axioms only. Separately, this
+    repository's GitHub Actions workflow (.github/workflows/ci.yml) additionally runs Lean
+    con-leche (via sandboxed lake comparator on Challenge/Solution), leanchecker,
+    leanchecker-paranoid, and digama0/lean4lean --fresh Solution; see review.notes for the
+    exact prior identical-Lean-tree commit and public GitHub Actions run record.
 
 fidelity:
   divergences: >-
@@ -227,14 +258,27 @@ review:
     - "none"
   notes: >-
     No external human peer review yet. Prior to this Palomar package, the companion
-    manuscript and full 23-theorem formalization underwent isolated adversarial AI Math
-    Referee audits and passed 5-kernel, 3-language verification in GitHub Actions on Lean
-    v4.36.0. Every declaration in Challenge.lean uses zero custom definitions and only three
+    manuscript and full 23-theorem formalization (syz51/hardy-h6-backward-shift-norm
+    v1.0.0, commit e0da3d424d3252e4fe561dd132c69ae29413bbeb) underwent isolated adversarial
+    AI Math Referee audits and passed its own repository GitHub Actions CI on Lean v4.36.0.
+    Every declaration in Challenge.lean uses zero custom definitions and only three
     canonical Mathlib imports so a human mathematician can audit the statements directly
-    against raw Mathlib primitives. This Palomar snapshot passes scripts/check-lean-sources.py,
-    scripts/validate-formalization.rb, lake build --wfail, sandboxed lake comparator (Lean
-    C++ kernel + Rust nanoda_bin + Rust con-ron), Lean con-leche (--verified), and
-    digama0/lean4lean --fresh Solution.
+    against raw Mathlib primitives. Verification scope for this Palomar repository:
+    (a) Palomar's pinned mechanical report documents sandboxed lake comparator acceptance
+    by the Lean C++ kernel together with successful replays by Rust nanoda_bin and Rust
+    con-ron (--verified) on Challenge.lean and Solution.lean; (b) separately, this
+    repository's GitHub Actions workflow (.github/workflows/ci.yml) runs Lean con-leche
+    (via sandboxed lake comparator on Challenge.lean/Solution.lean), leanchecker,
+    leanchecker-paranoid, and digama0/lean4lean --fresh Solution on the Solution module.
+    On commit ffea33a1ed1a0c9f65a8400e61c90e2738937a74 — whose entire Lean source tree
+    (Challenge.lean, Solution.lean, HardyH6Shift/*.lean), comparator.json, lakefile.toml,
+    and lake-manifest.json are byte-for-byte identical to the current metadata-only
+    revision — all four CI jobs (including con-leche and lean4lean) passed with zero
+    warnings and zero annotations in GitHub Actions run
+    https://github.com/syz51/hardy-h6-backward-shift-norm-palomar/actions/runs/47611218114.
+    The current revision edits only formalization.yaml and README.md and re-runs
+    .github/workflows/ci.yml on GitHub Actions; con-leche and lean4lean are documented via
+    those repository CI runs rather than by Palomar's pinned mechanical report.
 
 alignment:
   namespace: "HardyH6Shift.Headline"
