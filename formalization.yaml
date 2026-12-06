@@ -1,0 +1,277 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Certified Tight Bounds on the Backward-Shift Operator Norm on H⁶(𝔻)"
+  description: >-
+    End-to-end Lean 4 / Mathlib formalization of three flagship theorems on the backward
+    shift operator (B f)(z) = (f(z) − f(0))/z acting on the classical Hardy spaces H⁶(𝔻)
+    and H⁴(𝔻), stated directly in raw Mathlib primitives with zero custom definitions in
+    Challenge.lean:
+    (1) Certified H⁶(𝔻) upper bound: every f ∈ H⁶(𝔻) satisfies
+    ‖B f‖_{H⁶}⁶ ≤ (4088731 / 1000000) ‖f‖_{H⁶}⁶ (taking sixth roots gives
+    ‖B‖_{H⁶(𝔻)} ≤ 1.264536656320), proved by integrating an explicit 10-square exact
+    rational degree-6 harmonic sum-of-squares identity over concentric circles via Cauchy's
+    mean-value theorem;
+    (2) Certified H⁶(𝔻) lower bound and refutation of inner-minus-constant extremizers:
+    an explicit degree-8 rational polynomial in the disk automorphism
+    w_{9/10}(z) = (z + 9/10)/(1 + 9z/10) satisfies
+    ‖B f‖_{H⁶}⁶ > (4087914116330 / 10¹²) ‖f‖_{H⁶}⁶ (pinning ‖B‖_{H⁶(𝔻)} to
+    (1.264494546052, 1.264536656320], relative width < 0.00334%), whereas every inner
+    function I on 𝔻 (characterized equivalently by holomorphicity, ‖I(z)‖ ≤ 1 on 𝔻, and
+    radial H² norm ‖I‖_{H²}² = 1) and every constant c ∈ ℂ with ‖I − c‖_{H⁶}⁶ > 0 satisfy
+    ‖B(I − c)‖_{H⁶}⁶ < (407 / 100) ‖I − c‖_{H⁶}⁶ (when I ≡ c, both sides vanish and the
+    non-strict bound holds trivially), proved by algebraic phase alignment and a global
+    4-block facial-reduced degree-6 Putinar sum-of-squares certificate of 25 rational
+    squares; because 407/100 < 4.087914116330, no inner-minus-constant function attains
+    ‖B‖_{H⁶(𝔻)}; and
+    (3) Independent single-square harmonic-SOS proof of the sharp golden-ratio norm
+    ‖B‖_{H⁴(𝔻)}⁴ = φ = (1 + √5)/2 (originally due to Bampouras and Llinares, 2026),
+    combining the universal H⁴(𝔻) upper bound with exact attainment by the explicit Möbius
+    function w_{√(φ/2)}(z) − 1/√(2φ) (without formalizing their uniqueness classification
+    of all H⁴ extremizers).
+    This repository packages the Lean v4.36.0 module-system formalization of these three
+    zero-custom-definition flagship theorems from the companion Zenodo preprint
+    (doi:10.5281/zenodo.24857838; full 23-theorem v1.0.0 repository linked in
+    related_formalizations).
+  authors:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Yizhe Sun"
+      github: "syz51"
+      orcid: "0009-0005-6505-5461"
+
+classification:
+  arxiv: ["math.CV", "math.FA"]
+  msc2020: ["30H10", "30J05", "47A30", "47B38", "90C22"]
+
+sources:
+  - title: "Certified Tight Bounds on the Backward-Shift Operator Norm on H⁶(𝔻)"
+    authors:
+      - name: "Yizhe Sun"
+        orcid: "0009-0005-6505-5461"
+    id: "doi:10.5281/zenodo.24857838"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24857838 (Concept DOI: https://doi.org/10.5281/zenodo.24857837)"
+    relationship: "formalizes"
+    note: >-
+      Companion Zenodo preprint (v1.0.0, 5 December 2026) by the same author, developed
+      jointly with the Lean 4 formalization (manuscript PDF/LaTeX licensed CC-BY-4.0;
+      accompanying code archive licensed MIT). The three compared declarations in
+      Challenge.lean formalize the zero-custom-definition flagship statements of Theorems 1,
+      2, and 3 of this preprint in exact power form.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "The norm of the backward shift on H⁴ is φ^(1/4)"
+    authors:
+      - "Konstantinos Bampouras"
+      - "Adrián Llinares"
+    id: "arXiv:2605.10469v1"
+    type: "paper"
+    location: "https://arxiv.org/abs/2605.10469v1"
+    relationship: "independently-proves"
+    note: >-
+      Primary source establishing the exact norm ‖B‖_{H⁴(𝔻)} = φ^(1/4) (φ = (1 + √5)/2) and
+      characterizing all H⁴(𝔻) extremizers as constant multiples of inner-minus-constant
+      functions I(z) − 1/√(2φ) with I(0) = √(φ/2) (Theorem 1.1, submitted 11 May 2026).
+      Declaration 3 in Challenge.lean (elementary_h4_exact_golden_ratio) gives an independent
+      single-square degree-4 harmonic sum-of-squares proof of the sharp H⁴ upper bound
+      ‖B f‖_{H⁴}⁴ ≤ φ ‖f‖_{H⁴}⁴ paired with an explicit Möbius attainment witness
+      w_{√(φ/2)}(z) − 1/√(2φ) from their extremizer family; it proves the sharp norm value
+      and existence of an extremizer, and does not formalize their uniqueness classification
+      of all H⁴ extremizers. For Declarations 1–2 (the novel H⁶(𝔻) bracket and refutation of
+      inner-minus-constant extremizers), Bampouras–Llinares (2026) supplies the primary
+      background motivation.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "The norm of the backward shift on H¹ is 2/√3"
+    authors:
+      - "Ole Fredrik Brevig"
+      - "Kristian Seip"
+    id: "arXiv:2309.11360v2"
+    type: "paper"
+    location: "Pure and Applied Functional Analysis 9 (2024), no. 4, 991–994; https://arxiv.org/abs/2309.11360v2"
+    relationship: "background"
+    note: >-
+      Background source determining the sharp backward-shift norm ‖B‖_{H¹(𝔻)} = 2/√3 and its
+      extremizers.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Bounds on the norm of the backward shift and related operators in Hardy and Bergman spaces"
+    authors:
+      - "Timothy Ferguson"
+    id: "doi:10.1215/ijm/1520046210"
+    type: "paper"
+    location: "Illinois Journal of Mathematics 61 (2017), no. 1–2, 81–96"
+    relationship: "background"
+    note: >-
+      Background source on backward-shift operator-norm bounds across Hardy and Bergman
+      spaces, including ‖B‖_{H^∞(𝔻)} = 2.
+    license: "unknown"
+    author_endorsement: "not-contacted"
+  - title: "Best Constants for the Riesz Projection"
+    authors:
+      - "Brian Hollenbeck"
+      - "Igor E. Verbitsky"
+    id: "doi:10.1006/jfan.2000.3616"
+    type: "paper"
+    location: "Journal of Functional Analysis 175 (2000), no. 2, 370–392"
+    relationship: "background"
+    note: >-
+      Background source introducing the plurisubharmonic-function method for sharp Hardy-space
+      norm inequalities and establishing ‖P_+‖_{L^p(𝕋) → H^p(𝔻)} = 1/sin(π/p) (giving the
+      coarse upper bound ‖B‖_{H⁶(𝔻)} ≤ 2).
+    license: "unknown"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/syz51/hardy-h6-backward-shift-norm"
+    relationship: "adapts"
+    note: >-
+      Canonical immutable v1.0.0 companion repository (commit
+      e0da3d424d3252e4fe561dd132c69ae29413bbeb, archived at Zenodo DOI
+      10.5281/zenodo.24857838 / Concept DOI 10.5281/zenodo.24857837), containing the LaTeX
+      manuscript, 60-digit FLINT/SymPy numerical verification suite, and all 23
+      comparator-checked theorems plus the 3 wrapper-free headline corollaries. This Palomar
+      repository ports all 6 pure-Mathlib proof modules (HardyH6Shift/{Defs,HarmonicSOS,Core,
+      Upper,Mobius,Inner}.lean) to Lean v4.36.0's module system with a clean root-level
+      Apache-2.0 layout, exposing the 3 zero-custom-definition flagship theorems in
+      Challenge.lean.
+
+status:
+  scope: >-
+    Formalized and verified by Comparator here: all three zero-custom-definition flagship
+    theorems in Challenge.lean: (1) the universal H⁶(𝔻) upper bound
+    ‖B f‖_{H⁶}⁶ ≤ (4088731/1000000) ‖f‖_{H⁶}⁶; (2) the explicit degree-8 Möbius lower-bound
+    witness (> 4087914116330/10¹²) paired with the strict global inner-minus-constant ceiling
+    ‖B(I − c)‖_{H⁶}⁶ < (407/100) ‖I − c‖_{H⁶}⁶ for all inner I and c ∈ ℂ with
+    0 < ‖I − c‖_{H⁶}⁶; and (3) the exact golden-ratio H⁴(𝔻) norm evaluation
+    ‖B‖_{H⁴(𝔻)}⁴ = φ = (1 + √5)/2 (universal upper bound + explicit attainment witness).
+    The backing proof library HardyH6Shift/ also proves the sixth/fourth-root operator-norm
+    conversions, the degree-3 Möbius witness (> 4.08720971), the non-strict inner-minus-constant
+    bound (covering the degenerate I ≡ c case), radial monotonicity, boundary evaluation, and
+    the backward-shift isometry. Not formalized in Lean 4: Bampouras–Llinares's uniqueness
+    classification of all H⁴(𝔻) extremizers, the background essential-norm remark
+    ‖B‖_{e,H⁶} = ‖B‖_{H⁶} (citing Shargorodsky 2021), and the companion preprint's two
+    numerical FLINT comparison benchmarks (60-digit branch-and-bound inner supremum
+    enclosure [4.0620742601832, 4.0620742601840] and 65-digit Newton Euler–Lagrange
+    estimate ≈ 4.08791549994566), which live in the companion v1.0.0 repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Gemini 4 Neon"]
+      framework: "Antigravity"
+      tool_setup: >-
+        Automated mathematical research, rational SOS/Putinar certificate discovery,
+        Lean 4 formalization, Python/FLINT numerical cross-checking, isolated adversarial AI
+        referee audits, and 5-kernel verification orchestrated by the human author using
+        Gemini 4 Neon via Antigravity.
+      cost:
+        wall_time: "multi-day research and formalization sprint (December 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Apple Silicon machine plus GitHub Actions ubuntu-latest"
+      prompting_notes: >-
+        The human author conceived the research program, designed and engineered the
+        automated research and multi-kernel verification workflow, chose the publication
+        scope, and directed the AI agents. The agents performed the mathematical derivations,
+        literature checks, Lean 4 proofs, and isolated referee audits.
+  spend_usd: "subscription-based"
+  notes: >-
+    The human author holds sole authorship and responsibility for the release and its
+    formal-verification pipeline, and did not independently hand-verify every mathematical
+    proof step on paper. Mathematical soundness rests on end-to-end machine checking of
+    every advertised theorem directly from standard Mathlib definitions across five
+    independent Lean 4 kernels in three programming languages (Lean C++ kernel /
+    leanchecker / leanchecker-paranoid, Rust nanoda_bin, Rust con-ron, Lean con-leche,
+    and Lean digama0/lean4lean).
+
+fidelity:
+  divergences: >-
+    Zero mathematical weakenings. Five transparent Lean/Mathlib representational choices
+    (all equivalent to the textbook statements):
+    (1) Radial-supremum Hardy norm: ‖f‖_{H^p}^p is defined directly via the classical radial
+    supremum sSup ((fun r => Real.circleAverage (fun z => ‖f z‖ ^ p) 0 r) '' Set.Ico 0 1),
+    avoiding Fatou radial boundary limits. Because HardyH6Shift/Core.lean proves
+    MemHardyP (2 * m) f → MemHardyP (2 * m) (backwardShift f) (with removable singularity
+    filled by deriv f 0 at z = 0), the circle-mean set for Bf is guaranteed nonempty and
+    bounded above, so Real.sSup never hits its unbounded-set default 0.
+    (2) Radial-H² characterization of inner functions: Challenge.lean characterizes an inner
+    function I on 𝔻 by holomorphicity on Metric.ball 0 1, ∀ z ∈ Metric.ball 0 1, ‖I z‖ ≤ 1,
+    and ‖I‖_{H²}² = 1 rather than Fatou boundary limits |I*(e^{iθ})| = 1 a.e. on 𝕋. For any
+    bounded holomorphic function |I| ≤ 1 on 𝔻, Fatou's theorem yields |I*| ≤ 1 a.e. and
+    ‖I‖_{H²}² = (2π)⁻¹ ∫_0^{2π} |I*(e^{iθ})|² dθ, so ‖I‖_{H²}² = 1 is mathematically
+    equivalent to |I*| = 1 a.e. for all inner functions (including infinite Blaschke products
+    and singular inner functions).
+    (3) Explicit non-degeneracy hypothesis in the inner-minus-constant ceiling:
+    elementary_h6_lower_bound_and_inner_refutation assumes 0 < ‖I − c‖_{H⁶}⁶ (equivalently
+    I ≢ c) for the strict inequality < (407/100) ‖I − c‖_{H⁶}⁶; when I ≡ c (a unimodular
+    constant), both sides equal 0 and the unconditional non-strict inequality holds (proved
+    in HardyH6Shift.inner_minus_constant_h6_ceiling).
+    (4) Power-form exact rational/radical inequalities: Challenge.lean states the 6th-power
+    and 4th-power inequalities directly (4088731/1000000, 4087914116330/10¹², 407/100, and
+    φ = (1 + √5)/2) rather than wrapping them in Real.rpow; the corresponding sixth/fourth-root
+    operator-norm bounds are also proved in HardyH6Shift/{Upper,Mobius,Inner,HarmonicSOS}.lean.
+    (5) Universal function-wise inequalities plus concrete nonzero witnesses rather than a
+    custom ContinuousLinearMap Banach-space wrapper for H^p(𝔻).
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    No external human peer review yet. Prior to this Palomar package, the companion
+    manuscript and full 23-theorem formalization underwent isolated adversarial AI Math
+    Referee audits and passed 5-kernel, 3-language verification in GitHub Actions on Lean
+    v4.36.0. Every declaration in Challenge.lean uses zero custom definitions and only three
+    canonical Mathlib imports so a human mathematician can audit the statements directly
+    against raw Mathlib primitives. This Palomar snapshot passes scripts/check-lean-sources.py,
+    scripts/validate-formalization.rb, lake build --wfail, sandboxed lake comparator (Lean
+    C++ kernel + Rust nanoda_bin + Rust con-ron), Lean con-leche (--verified), and
+    digama0/lean4lean --fresh Solution.
+
+alignment:
+  namespace: "HardyH6Shift.Headline"
+  statements:
+    - source: "Sun (2026), Theorem 1(i) (certified H⁶(𝔻) backward-shift upper bound)"
+      lean: "HardyH6Shift.Headline.elementary_h6_upper_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves ‖B f‖_{H⁶}⁶ ≤ (4088731 / 1000000) ‖f‖_{H⁶}⁶ for every holomorphic f on
+        Metric.ball 0 1 with bounded sixth radial circle means on [0, 1), via the 10-square
+        rational degree-6 harmonic SOS certificate and Cauchy's mean-value theorem. Taking
+        sixth roots gives ‖B‖_{H⁶(𝔻)} ≤ 1.264536656320 (also proved in HardyH6Shift/Upper.lean).
+    - source: "Sun (2026), Theorems 1(ii) & 2 (degree-8 Möbius lower bound & refutation of inner-minus-constant extremizers in H⁶(𝔻))"
+      lean: "HardyH6Shift.Headline.elementary_h6_lower_bound_and_inner_refutation"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Exhibits a nonzero f ∈ H⁶(𝔻) (the explicit degree-8 rational polynomial in
+        w_{9/10}(z) = (z + 9/10)/(1 + 9z/10)) with ‖B f‖_{H⁶}⁶ > (4087914116330 / 10¹²)
+        ‖f‖_{H⁶}⁶ (sixth root > 1.264494546052, pinning ‖B‖_{H⁶(𝔻)} to < 0.00334% relative
+        width), and proves that every inner function I (radial-H² characterization: holomorphic,
+        ‖I z‖ ≤ 1 on 𝔻, ‖I‖_{H²}² = 1) and c ∈ ℂ with 0 < ‖I − c‖_{H⁶}⁶ satisfy
+        ‖B(I − c)‖_{H⁶}⁶ < (407 / 100) ‖I − c‖_{H⁶}⁶ via algebraic phase alignment and a
+        25-square 4-block Putinar SOS certificate.
+    - source: "Sun (2026), Theorem 3; independently proving the sharp norm evaluation of Bampouras–Llinares (2026), Theorem 1.1"
+      lean: "HardyH6Shift.Headline.elementary_h4_exact_golden_ratio"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves ‖B f‖_{H⁴}⁴ ≤ φ ‖f‖_{H⁴}⁴ for all f ∈ H⁴(𝔻) (φ = (1 + √5)/2) via an
+        independent single-square degree-4 harmonic SOS identity and Cauchy's mean-value
+        theorem, together with exact attainment by the explicit nonzero witness
+        w_{√(φ/2)}(z) − 1/√(2φ) ∈ H⁴(𝔻). Proves the sharp H⁴ norm value and attainment; does
+        not formalize Bampouras–Llinares's uniqueness classification of all H⁴ extremizers.
+
+acknowledgements: >-
+  Mathlib (leanprover-community/mathlib4 v4.36.0), Lean 4 FRO verification tooling
+  (lake comparator, leanchecker, nanoda_bin, con-ron, con-leche), and Mario Carneiro's
+  lean4lean.

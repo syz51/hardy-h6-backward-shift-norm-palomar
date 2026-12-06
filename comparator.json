@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HardyH6Shift.Headline.elementary_h6_upper_bound",
+    "HardyH6Shift.Headline.elementary_h6_lower_bound_and_inner_refutation",
+    "HardyH6Shift.Headline.elementary_h4_exact_golden_ratio"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
