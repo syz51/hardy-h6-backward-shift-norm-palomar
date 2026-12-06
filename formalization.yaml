@@ -67,12 +67,11 @@ sources:
       Ferguson (2017, arXiv:1702.03313), Brevig–Seip (2024, arXiv:2309.11360v2), and
       Bampouras–Llinares (May 2026, arXiv:2605.10469v1), and ran live arXiv API queries
       (`ti:"backward shift"`, `all:"backward shift" AND all:Hardy AND all:norm`, and
-      `au:Vukotic AND all:shift` on 6 December 2026). Closest prior H⁶(𝔻) upper bounds in
-      the reviewed literature are ‖B‖_{H⁶} ≤ 2 (‖B‖_{H⁶}⁶ ≤ 64, triangle inequality /
-      Hollenbeck–Verbitsky 2000), ‖B‖_{H⁶} ≤ 2^(2/3) ≈ 1.5874 (‖B‖_{H⁶}⁶ ≤ 16, Ferguson
-      2017 Riesz–Thorin interpolation between H² and H^∞), and ‖B‖_{H⁶} ≤ (4φ)^(1/6) ≈
-      1.3654 (‖B‖_{H⁶}⁶ ≤ 4φ ≈ 6.4721, Riesz–Thorin interpolation between Bampouras–Llinares
-      2026 H⁴ and Ferguson H^∞); Declarations 1–2 sharpen this to
+      `au:Vukotic AND all:shift` on 6 December 2026). Closest prior H⁶(𝔻) upper bounds stated
+      in the reviewed literature are ‖B‖_{H⁶} ≤ 2 (‖B‖_{H⁶}⁶ ≤ 64, triangle inequality /
+      Hollenbeck–Verbitsky 2000) and ‖B‖_{H⁶} ≤ 2^(2/3) ≈ 1.5874 (‖B‖_{H⁶}⁶ ≤ 16,
+      specializing the bound ‖B‖_{H^p} ≤ 2^((p−2)/p) for 2 ≤ p ≤ ∞ noted by interpolation
+      in Ferguson 2017, Introduction). Declarations 1–2 sharpen this to
       4.087914116330 < ‖B‖_{H⁶}⁶ ≤ 4.088731 (1.264494546052 < ‖B‖_{H⁶} ≤ 1.264536656320,
       relative width < 0.00334%) and separate all inner-minus-constant functions
       (‖B(I − c)‖_{H⁶}⁶ < 407/100 · ‖I − c‖_{H⁶}⁶ for I ≢ c) strictly below this lower
@@ -105,9 +104,8 @@ sources:
       of all H⁴ extremizers. For Declarations 1–2 (the H⁶(𝔻) norm bracket and exclusion of
       inner-minus-constant extremizers compared against prior H⁶ bounds in sources[0].note),
       Bampouras–Llinares (2026) supplies the primary motivation (establishing inner-minus-
-      constant extremizers at p = 4, yielding the Riesz–Thorin H⁶ upper bound
-      ‖B‖_{H⁶}⁶ ≤ 4φ ≈ 6.4721 when interpolated with ‖B‖_{H^∞} = 2, and citing an unposted
-      forthcoming preprint by Jiménez–Vukotić on backward-shift norm estimates).
+      constant extremizers at p = 4, leaving general p ≠ 1, 2, 4, ∞ open, and citing an
+      unposted forthcoming preprint by Jiménez–Vukotić on backward-shift norm estimates).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "The norm of the backward shift on H¹ is 2/√3"
@@ -132,9 +130,9 @@ sources:
     relationship: "background"
     note: >-
       Background source on backward-shift operator-norm bounds across Hardy and Bergman
-      spaces, establishing ‖B‖_{H^∞(𝔻)} = 2, ‖B‖_{H¹(𝔻)} ≤ 1.7047, and recording the
-      Riesz–Thorin interpolation bound ‖B‖_{H^p(𝔻)} ≤ 2^((p−2)/p) for 2 ≤ p ≤ ∞ (giving
-      ‖B‖_{H⁶(𝔻)} ≤ 2^(2/3) ≈ 1.5874, i.e., ‖B‖_{H⁶}⁶ ≤ 16).
+      spaces, establishing ‖B‖_{H^∞(𝔻)} = 2, ‖B‖_{H¹(𝔻)} ≤ 1.7047, and noting in the
+      Introduction the interpolation bound ‖B‖_{H^p(𝔻)} ≤ 2^((p−2)/p) for 2 ≤ p ≤ ∞
+      (giving ‖B‖_{H⁶(𝔻)} ≤ 2^(2/3) ≈ 1.5874, i.e., ‖B‖_{H⁶}⁶ ≤ 16).
     license: "unknown"
     author_endorsement: "not-contacted"
   - title: "Best Constants for the Riesz Projection"
